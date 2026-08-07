@@ -1,0 +1,1104 @@
+/* ============================================
+   FoodieGo Screen-Specific Styles
+   ============================================ */
+
+/* ============================================
+   1. Splash Screen
+   ============================================ */
+.splash-screen {
+  background: linear-gradient(135deg, #FF5A3C 0%, #FF8A65 100%);
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 24px 40px;
+  text-align: center;
+  color: white;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-logo {
+  width: 100px;
+  height: 100px;
+  background: white;
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-8);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.splash-logo svg {
+  width: 56px;
+  height: 56px;
+  color: var(--color-primary);
+}
+
+.splash-app-name {
+  font-size: 36px;
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+}
+
+.splash-tagline {
+  font-size: var(--font-size-md);
+  opacity: 0.9;
+  margin-bottom: var(--space-16);
+  font-weight: var(--font-weight-light);
+}
+
+.splash-illustration {
+  width: 280px;
+  height: 280px;
+  margin-bottom: var(--space-10);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+}
+
+.splash-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.splash-btn {
+  width: 100%;
+  padding: 16px;
+  background: white;
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+}
+
+.splash-skip {
+  margin-top: var(--space-4);
+  color: rgba(255,255,255,0.8);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+/* ============================================
+   2. Login Screen
+   ============================================ */
+.login-screen {
+  background: var(--color-surface);
+}
+
+.login-header {
+  padding: var(--space-10) var(--content-padding) var(--space-6);
+}
+
+.login-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.login-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.login-form {
+  padding: var(--space-6) var(--content-padding);
+}
+
+.phone-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-normal);
+}
+
+.phone-input-wrapper:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-bg);
+}
+
+.phone-prefix {
+  padding: 14px 12px;
+  background: var(--color-bg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  border-right: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.phone-input {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: var(--font-size-md);
+  letter-spacing: 0.5px;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--content-padding);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  width: calc(100% - 40px);
+  margin: 0 var(--content-padding);
+  padding: 14px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  transition: all var(--transition-normal);
+}
+
+.google-btn:hover {
+  background: var(--color-bg);
+}
+
+.login-skip {
+  text-align: center;
+  padding: var(--space-6);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.login-skip a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* OTP Section */
+.otp-section {
+  padding: var(--space-6) var(--content-padding);
+  text-align: center;
+}
+
+.otp-info {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.otp-resend {
+  margin-top: var(--space-5);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.otp-resend a {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ============================================
+   3. Home Screen
+   ============================================ */
+.home-header {
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+}
+
+.home-greeting {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.greeting-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.greeting-name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.home-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+}
+
+.home-location {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  cursor: pointer;
+}
+
+.home-location svg {
+  color: var(--color-primary);
+  width: 18px;
+  height: 18px;
+}
+
+.home-location-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.home-location-address {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+/* Categories Grid */
+.categories-grid {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  padding: var(--space-2) var(--content-padding);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.categories-grid::-webkit-scrollbar { display: none; }
+
+/* Horizontal Restaurant List */
+.restaurant-scroll {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding: 0 var(--content-padding) var(--space-2);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.restaurant-scroll::-webkit-scrollbar { display: none; }
+
+.restaurant-scroll .restaurant-card {
+  min-width: 260px;
+  max-width: 260px;
+}
+
+.restaurant-scroll .restaurant-card-image {
+  height: 140px;
+}
+
+/* Food Scroll */
+.food-scroll {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding: 0 var(--content-padding) var(--space-2);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.food-scroll::-webkit-scrollbar { display: none; }
+
+.food-scroll .food-card {
+  min-width: 160px;
+  max-width: 160px;
+}
+
+/* ============================================
+   4. Restaurant Listing
+   ============================================ */
+.listing-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--content-padding);
+}
+
+/* ============================================
+   5. Restaurant Details
+   ============================================ */
+.restaurant-cover {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+
+.restaurant-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.restaurant-cover .gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+}
+
+.restaurant-cover-actions {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.cover-btn {
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.9);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(4px);
+}
+
+.restaurant-info-section {
+  padding: var(--space-5) var(--content-padding);
+  background: var(--color-surface);
+  margin-top: -20px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  position: relative;
+}
+
+.restaurant-detail-name {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-1);
+}
+
+.restaurant-detail-cuisine {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+}
+
+.restaurant-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.meta-item svg {
+  width: 16px;
+  height: 16px;
+}
+
+.meta-item .rating-value {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-success);
+}
+
+/* Menu Section */
+.menu-category-header {
+  padding: var(--space-4) var(--content-padding) var(--space-2);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+}
+
+.menu-category-count {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.menu-item-list {
+  padding: 0 var(--content-padding);
+}
+
+/* Reviews Preview */
+.reviews-preview {
+  padding: var(--space-4) var(--content-padding);
+}
+
+.review-item {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.review-name {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+}
+
+.review-date {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.review-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ============================================
+   6. Food Details
+   ============================================ */
+.food-detail-image {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+}
+
+.food-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.food-detail-content {
+  padding: var(--space-5) var(--content-padding);
+  margin-top: -20px;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  position: relative;
+}
+
+.food-detail-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-2);
+}
+
+.food-detail-desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.food-detail-price {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  margin-bottom: var(--space-6);
+}
+
+.customization-section {
+  margin-bottom: var(--space-5);
+}
+
+.customization-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.customization-required {
+  font-size: var(--font-size-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.customization-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.customization-option:last-child {
+  border-bottom: none;
+}
+
+.customization-option-label {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.customization-option-price {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.ingredient-tag {
+  padding: 6px 12px;
+  background: var(--color-bg);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   7. Search Screen
+   ============================================ */
+.search-header {
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+}
+
+.recent-searches {
+  padding: var(--space-4) var(--content-padding);
+}
+
+.recent-search-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  cursor: pointer;
+}
+
+.recent-search-item svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-tertiary);
+}
+
+.trending-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0 var(--content-padding);
+}
+
+/* ============================================
+   8. Cart Screen
+   ============================================ */
+.cart-restaurant-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+  margin-bottom: var(--space-2);
+}
+
+.cart-restaurant-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px var(--content-padding);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: 2px;
+}
+
+.cart-item-customization {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+.cart-item-price {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  min-width: 60px;
+  text-align: right;
+}
+
+.cart-coupon-section {
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+  margin-top: var(--space-2);
+}
+
+.cart-bill {
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+  margin-top: var(--space-2);
+}
+
+/* ============================================
+   9. Checkout Screen
+   ============================================ */
+.checkout-section {
+  padding: var(--space-4) var(--content-padding);
+  background: var(--color-surface);
+  margin-bottom: var(--space-2);
+}
+
+.checkout-section-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-3);
+}
+
+.add-address-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 12px 0;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.delivery-instructions {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  resize: none;
+  height: 80px;
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  transition: all var(--transition-normal);
+}
+
+.delivery-instructions:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-bg);
+}
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Payment Failure Modal */
+.payment-failure-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--color-error-bg);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  color: var(--color-error);
+}
+
+/* ============================================
+   10. Order Success Screen
+   ============================================ */
+.success-screen {
+  background: var(--color-surface);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10);
+  text-align: center;
+}
+
+.success-check {
+  width: 100px;
+  height: 100px;
+  background: var(--color-success-bg);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+}
+
+.success-check svg {
+  width: 48px;
+  height: 48px;
+  color: var(--color-success);
+}
+
+.success-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-3);
+}
+
+.success-order-id {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.success-estimate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-bg);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-10);
+}
+
+.success-image {
+  width: 220px;
+  height: 220px;
+  margin-bottom: var(--space-8);
+  object-fit: contain;
+}
+
+/* ============================================
+   11. My Orders
+   ============================================ */
+.orders-list {
+  padding: var(--space-4) var(--content-padding);
+}
+
+/* ============================================
+   12. Wishlist
+   ============================================ */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--content-padding);
+}
+
+.wishlist-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.wishlist-card-image {
+  width: 100%;
+  height: 110px;
+  overflow: hidden;
+  position: relative;
+}
+
+.wishlist-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wishlist-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.9);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wishlist-card-info {
+  padding: 10px 12px;
+}
+
+.wishlist-card-name {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: 2px;
+}
+
+.wishlist-card-meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   13. Profile
+   ============================================ */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6) var(--content-padding);
+  background: var(--color-surface);
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.profile-phone {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.profile-edit {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.profile-section {
+  margin-top: var(--space-2);
+  background: var(--color-surface);
+}
+
+.profile-section-label {
+  padding: var(--space-4) var(--content-padding) var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-tertiary);
+}
+
+.profile-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px var(--content-padding);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.profile-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.profile-toggle-label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: calc(100% - 40px);
+  margin: var(--space-6) var(--content-padding);
+  padding: 14px;
+  border: 1.5px solid var(--color-error);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-normal);
+}
+
+.logout-btn:hover {
+  background: var(--color-error-bg);
+}
+
+/* ============================================
+   14. Notifications
+   ============================================ */
+.notification-date-header {
+  padding: var(--space-3) var(--content-padding);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg);
+}
+
+/* ============================================
+   15. Reviews
+   ============================================ */
+.review-form {
+  padding: var(--space-5) var(--content-padding);
+}
+
+.review-rating-section {
+  text-align: center;
+  margin-bottom: var(--space-6);
+}
+
+.review-prompt {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-4);
+}
+
+.review-stars {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-2);
+}
+
+.review-star {
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  color: var(--color-border);
+  transition: all var(--transition-fast);
+}
+
+.review-star.active {
+  color: var(--color-accent);
+}
+
+.review-star:hover {
+  transform: scale(1.15);
+}
+
+.review-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+.review-textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  resize: none;
+  height: 120px;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-primary);
+  transition: all var(--transition-normal);
+  margin-bottom: var(--space-4);
+}
+
+.review-textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-bg);
+}
+
+.photo-upload-section {
+  margin-bottom: var(--space-6);
+}
+
+.photo-upload-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-primary);
+}
+
+.photo-upload-grid {
+  display: flex;
+  gap: var(--space-3);
+}
+
+/* Login Modal (for guest checkout prompt) */
+.login-modal-content {
+  text-align: center;
+  padding: var(--space-4) 0;
+}
+
+.login-modal-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  color: var(--color-primary);
+}
+
+.login-modal-title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-2);
+}
+
+.login-modal-desc {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}

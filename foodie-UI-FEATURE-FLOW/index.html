@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieGo — Premium Food Ordering App</title>
+  <meta name="description" content="FoodieGo - Discover delicious food from the best restaurants near you. Order online for delivery.">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="mobile-frame-wrapper">
+<div class="mobile-frame" id="app">
+
+  <!-- ============================================
+       SCREEN 1: SPLASH
+       ============================================ -->
+  <section class="screen active splash-screen" id="splash">
+    <div class="splash-logo splash-logo-animate">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+        <circle cx="28" cy="28" r="24" fill="#FF5A3C" opacity="0.15"/>
+        <path d="M28 8c-4 0-7 3-7 7v6c0 2-1 3-3 4-3 1.5-5 4.5-5 8 0 5 4.5 9 10 9h10c5.5 0 10-4 10-9 0-3.5-2-6.5-5-8-2-1-3-2-3-4v-6c0-4-3-7-7-7z" fill="#FF5A3C"/>
+        <ellipse cx="28" cy="38" rx="8" ry="3" fill="#FF8A65" opacity="0.5"/>
+        <circle cx="24" cy="28" r="2" fill="white"/>
+        <circle cx="32" cy="28" r="2" fill="white"/>
+        <path d="M25 33c0 0 1.5 2 3 2s3-2 3-2" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </svg>
+    </div>
+    <h1 class="splash-app-name splash-text-animate">FoodieGo</h1>
+    <p class="splash-tagline splash-text-animate" style="animation-delay:0.4s">Discover delicious food near you</p>
+    <div style="flex:1"></div>
+    <button class="splash-btn ripple splash-btn-animate" data-navigate="login">Get Started</button>
+    <p class="splash-skip splash-btn-animate" style="animation-delay:0.7s" data-navigate="home">Skip for now</p>
+  </section>
+
+  <!-- ============================================
+       SCREEN 2: LOGIN
+       ============================================ -->
+  <section class="screen login-screen" id="login">
+    <div class="screen-content">
+      <div class="login-header">
+        <h1 class="login-title">Welcome<br>Back 👋</h1>
+        <p class="login-subtitle">Enter your phone number to continue</p>
+      </div>
+
+      <div class="login-form">
+        <div class="input-group" style="margin-bottom:24px">
+          <label class="input-label">Phone Number</label>
+          <div class="phone-input-wrapper">
+            <span class="phone-prefix">🇮🇳 +91</span>
+            <input type="tel" class="phone-input" placeholder="Enter your number" maxlength="10">
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full ripple" data-navigate="login-otp">Continue</button>
+      </div>
+
+      <div class="login-divider">or continue with</div>
+
+      <button class="google-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Sign in with Google
+      </button>
+
+      <p class="login-skip">
+        Don't want to login? <a href="#" data-navigate="home">Skip for now</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Login OTP -->
+  <section class="screen login-screen" id="login-otp">
+    <div class="screen-content">
+      <div class="top-bar" style="background:var(--color-surface)">
+        <button class="top-bar-back" data-back>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="top-bar-title">Verification</span>
+        <div style="width:40px"></div>
+      </div>
+
+      <div class="otp-section">
+        <h2 class="heading-3" style="margin-bottom:8px">Enter OTP</h2>
+        <p class="otp-info">We've sent a 4-digit code to<br><strong>+91 98765 43210</strong></p>
+
+        <div class="otp-inputs">
+          <input class="otp-box filled" type="text" maxlength="1" value="4">
+          <input class="otp-box filled" type="text" maxlength="1" value="2">
+          <input class="otp-box" type="text" maxlength="1" placeholder="·">
+          <input class="otp-box" type="text" maxlength="1" placeholder="·">
+        </div>
+
+        <div style="height:32px"></div>
+        <button class="btn btn-primary btn-full ripple" data-navigate="home">Verify & Continue</button>
+
+        <p class="otp-resend">
+          Didn't receive code? <a href="#">Resend in 0:28</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 3: HOME
+       ============================================ -->
+  <section class="screen" id="home">
+    <div class="screen-content has-bottom-nav">
+      <!-- Home Header -->
+      <div class="home-header">
+        <div class="home-greeting">
+          <div>
+            <p class="greeting-text">Good afternoon</p>
+            <h2 class="greeting-name">Hi, Sanjay! 👋</h2>
+          </div>
+          <div class="home-avatar" data-navigate="profile">S</div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-bar" data-navigate="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="Search restaurants or dishes..." readonly>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        </div>
+      </div>
+
+      <!-- Promo Banners -->
+      <div style="height:16px"></div>
+      <div class="scroll-container" style="padding-bottom:4px;">
+        <div class="promo-banner" style="background: linear-gradient(135deg, #FF5A3C, #FF8A65);">
+          <div class="promo-banner-gradient" style="background: linear-gradient(135deg, rgba(255,90,60,0.9), rgba(255,138,101,0.7));">
+            <p class="promo-banner-title">50% OFF</p>
+            <p class="promo-banner-subtitle">On your first order • Use WELCOME50</p>
+          </div>
+        </div>
+        <div class="promo-banner" style="background: linear-gradient(135deg, #7C3AED, #C084FC);">
+          <div class="promo-banner-gradient" style="background: linear-gradient(135deg, rgba(124,58,237,0.9), rgba(192,132,252,0.7));">
+            <p class="promo-banner-title">Free Delivery</p>
+            <p class="promo-banner-subtitle">On orders above ₹199 • This weekend</p>
+          </div>
+        </div>
+        <div class="promo-banner" style="background: linear-gradient(135deg, #0891B2, #67E8F9);">
+          <div class="promo-banner-gradient" style="background: linear-gradient(135deg, rgba(8,145,178,0.9), rgba(103,232,249,0.7));">
+            <p class="promo-banner-title">Lunch Specials</p>
+            <p class="promo-banner-subtitle">Combo meals starting ₹149</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-dots">
+        <span class="carousel-dot active"></span>
+        <span class="carousel-dot"></span>
+        <span class="carousel-dot"></span>
+      </div>
+
+      <!-- Categories -->
+      <div class="section-header">
+        <h3 class="section-title">What's on your mind?</h3>
+      </div>
+      <div class="categories-grid">
+        <div class="category-chip"><div class="category-chip-icon">🍚</div><span class="category-chip-label">Biryani</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🍕</div><span class="category-chip-label">Pizza</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🍔</div><span class="category-chip-label">Burger</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🥡</div><span class="category-chip-label">Chinese</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🍰</div><span class="category-chip-label">Dessert</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🍽️</div><span class="category-chip-label">Thali</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🌯</div><span class="category-chip-label">Rolls</span></div>
+        <div class="category-chip"><div class="category-chip-icon">🥞</div><span class="category-chip-label">Dosa</span></div>
+      </div>
+
+      <!-- Popular Restaurants -->
+      <div class="section-header">
+        <h3 class="section-title">Popular Near You</h3>
+        <span class="section-link" data-navigate="restaurant-listing">See All</span>
+      </div>
+      <div class="restaurant-scroll">
+        <!-- Restaurant 1 -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #FF6B35, #F7C59F);display:flex;align-items:center;justify-content:center;font-size:48px;">🍛</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">50% OFF</span>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Spice Garden</h4>
+            <p class="restaurant-card-cuisine">North Indian • Mughlai</p>
+            <div class="restaurant-card-meta">
+              <span class="rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.5
+              </span>
+              <span class="dot"></span>
+              <span>30-35 min</span>
+              <span class="dot"></span>
+              <span>₹30 delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant 2 -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #E44D26, #F16529);display:flex;align-items:center;justify-content:center;font-size:48px;">🍗</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">FREE delivery</span>
+            <div class="restaurant-card-favorite active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Paradise Biryani</h4>
+            <p class="restaurant-card-cuisine">Hyderabadi • Biryani</p>
+            <div class="restaurant-card-meta">
+              <span class="rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.7
+              </span>
+              <span class="dot"></span>
+              <span>25-30 min</span>
+              <span class="dot"></span>
+              <span>₹25 delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant 3 -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #16A34A, #86EFAC);display:flex;align-items:center;justify-content:center;font-size:48px;">🥗</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">Flat ₹50 OFF</span>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Green Bowl</h4>
+            <p class="restaurant-card-cuisine">Healthy • Salads • Bowls</p>
+            <div class="restaurant-card-meta">
+              <span class="rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.6
+              </span>
+              <span class="dot"></span>
+              <span>20-25 min</span>
+              <span class="dot"></span>
+              <span>₹20 delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recommended Dishes -->
+      <div class="section-header">
+        <h3 class="section-title">Recommended for You</h3>
+        <span class="section-link">See All</span>
+      </div>
+      <div class="food-scroll">
+        <!-- Dish 1 -->
+        <div class="food-card stagger-item" data-navigate="food-details">
+          <div class="food-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #F59E0B, #D97706);display:flex;align-items:center;justify-content:center;font-size:40px;">🍗</div>
+          </div>
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="nonveg-indicator"></span>Chicken Biryani</div>
+            <p class="food-card-desc">Spice Garden</p>
+            <div class="food-card-actions">
+              <span class="food-card-price">₹299</span>
+              <button class="add-btn">ADD</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 2 -->
+        <div class="food-card stagger-item" data-navigate="food-details">
+          <div class="food-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #EF4444, #F97316);display:flex;align-items:center;justify-content:center;font-size:40px;">🧀</div>
+          </div>
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Paneer Tikka</div>
+            <p class="food-card-desc">Spice Garden</p>
+            <div class="food-card-actions">
+              <span class="food-card-price">₹249</span>
+              <button class="add-btn">ADD</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 3 -->
+        <div class="food-card stagger-item" data-navigate="food-details">
+          <div class="food-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #DC2626, #FCA5A5);display:flex;align-items:center;justify-content:center;font-size:40px;">🍕</div>
+          </div>
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Margherita Pizza</div>
+            <p class="food-card-desc">Italiano Kitchen</p>
+            <div class="food-card-actions">
+              <span class="food-card-price">₹349</span>
+              <button class="add-btn">ADD</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dish 4 -->
+        <div class="food-card stagger-item" data-navigate="food-details">
+          <div class="food-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #16A34A, #BEF264);display:flex;align-items:center;justify-content:center;font-size:40px;">🥗</div>
+          </div>
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Buddha Bowl</div>
+            <p class="food-card-desc">Green Bowl</p>
+            <div class="food-card-actions">
+              <span class="food-card-price">₹299</span>
+              <button class="add-btn">ADD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Rated -->
+      <div class="section-header">
+        <h3 class="section-title">Top Rated</h3>
+        <span class="section-link" data-navigate="restaurant-listing">See All</span>
+      </div>
+      <div class="listing-grid" style="padding-top:0;">
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image" style="height:130px;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #B91C1C, #EF4444);display:flex;align-items:center;justify-content:center;font-size:48px;">🍖</div>
+            <div class="gradient-overlay"></div>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Paradise Biryani</h4>
+            <p class="restaurant-card-cuisine">Hyderabadi • Biryani • Kebabs</p>
+            <div class="restaurant-card-meta">
+              <span class="rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.7
+              </span>
+              <span class="dot"></span>
+              <span>25-30 min</span>
+              <span class="dot"></span>
+              <span>₹400 for two</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image" style="height:130px;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #D4A574, #8B6914);display:flex;align-items:center;justify-content:center;font-size:48px;">☕</div>
+            <div class="gradient-overlay"></div>
+            <div class="restaurant-card-favorite active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Chai & Toast</h4>
+            <p class="restaurant-card-cuisine">Cafe • Breakfast • Snacks</p>
+            <div class="restaurant-card-meta">
+              <span class="rating">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                4.4
+              </span>
+              <span class="dot"></span>
+              <span>15-20 min</span>
+              <span class="dot"></span>
+              <span>₹200 for two</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:24px"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-item active" id="nav-home" data-navigate="home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </div>
+      <div class="bottom-nav-item" id="nav-search" data-navigate="search">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span>Search</span>
+      </div>
+      <div class="bottom-nav-item" id="nav-cart" data-navigate="cart" style="position:relative">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="bottom-nav-badge" style="display:flex">2</span>
+        <span>Cart</span>
+      </div>
+      <div class="bottom-nav-item" id="nav-orders" data-navigate="orders">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Orders</span>
+      </div>
+      <div class="bottom-nav-item" id="nav-profile" data-navigate="profile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ============================================
+       SCREEN 4: RESTAURANT LISTING
+       ============================================ -->
+  <section class="screen" id="restaurant-listing">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="top-bar-title">All Restaurants</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="chips-scroll" style="padding:12px 20px;">
+      <span class="chip active">All</span>
+      <span class="chip">Rating 4.0+</span>
+      <span class="chip">Pure Veg</span>
+      <span class="chip">Fast Delivery</span>
+      <span class="chip">Offers</span>
+    </div>
+
+    <div class="screen-content" style="padding-bottom:16px;">
+      <div class="listing-grid">
+        <!-- Open Restaurant -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #FF6B35, #F7C59F);display:flex;align-items:center;justify-content:center;font-size:56px;">🍛</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">50% OFF up to ₹100</span>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Spice Garden</h4>
+            <p class="restaurant-card-cuisine">North Indian • Mughlai • Biryani</p>
+            <div class="restaurant-card-meta">
+              <span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.5</span>
+              <span class="dot"></span><span>30-35 min</span>
+              <span class="dot"></span><span>₹30 delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant 2 -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #E44D26, #F16529);display:flex;align-items:center;justify-content:center;font-size:56px;">🍗</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">FREE delivery</span>
+            <div class="restaurant-card-favorite active">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Paradise Biryani</h4>
+            <p class="restaurant-card-cuisine">Hyderabadi • Biryani • Kebabs</p>
+            <div class="restaurant-card-meta">
+              <span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.7</span>
+              <span class="dot"></span><span>25-30 min</span>
+              <span class="dot"></span><span>FREE</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant 3 -->
+        <div class="restaurant-card stagger-item" data-navigate="restaurant-details">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #2D5016, #6B8E23);display:flex;align-items:center;justify-content:center;font-size:56px;">🍝</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-offer">20% OFF first order</span>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Italiano Kitchen</h4>
+            <p class="restaurant-card-cuisine">Italian • Pizza • Pasta</p>
+            <div class="restaurant-card-meta">
+              <span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.3</span>
+              <span class="dot"></span><span>35-40 min</span>
+              <span class="dot"></span><span>₹40 delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closed Restaurant -->
+        <div class="restaurant-card closed stagger-item">
+          <div class="restaurant-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #8B0000, #CD5C5C);display:flex;align-items:center;justify-content:center;font-size:56px;">🥟</div>
+            <div class="gradient-overlay"></div>
+            <span class="restaurant-card-badge badge-closed">Closed</span>
+            <div class="restaurant-card-favorite">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="restaurant-card-info">
+            <h4 class="restaurant-card-name">Dragon Palace</h4>
+            <p class="restaurant-card-cuisine">Chinese • Thai • Asian</p>
+            <div class="restaurant-card-meta">
+              <span class="rating"><svg width="14" height="14" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.1</span>
+              <span class="dot"></span><span style="color:var(--color-error)">Opens at 11:00 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 5: RESTAURANT DETAILS
+       ============================================ -->
+  <section class="screen" id="restaurant-details">
+    <!-- Cover Image -->
+    <div class="restaurant-cover">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg, #FF6B35, #F7C59F);display:flex;align-items:center;justify-content:center;font-size:80px;">🍛</div>
+      <div class="gradient-overlay"></div>
+      <div class="restaurant-cover-actions">
+        <button class="cover-btn" data-back>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div style="display:flex;gap:8px;">
+          <button class="cover-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <button class="cover-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen-content" style="margin-top:-20px;border-radius:20px 20px 0 0;background:var(--color-bg);position:relative;z-index:2;">
+      <!-- Restaurant Info -->
+      <div class="restaurant-info-section">
+        <h1 class="restaurant-detail-name">Spice Garden</h1>
+        <p class="restaurant-detail-cuisine">North Indian • Mughlai • Biryani</p>
+
+        <div class="restaurant-detail-meta">
+          <div class="meta-item">
+            <span class="rating-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.5
+            </span>
+            <span style="font-size:12px;color:var(--color-text-tertiary)">1.2k ratings</span>
+          </div>
+          <div class="meta-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>30-35 min</span>
+          </div>
+          <div class="meta-item">
+            <span>₹300 for two</span>
+          </div>
+        </div>
+
+        <div style="padding:12px 0;font-size:13px;color:var(--color-success);font-weight:500;display:flex;align-items:center;gap:4px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          50% OFF up to ₹100 • Use WELCOME50
+        </div>
+      </div>
+
+      <div class="divider-thick"></div>
+
+      <!-- Veg/Non-Veg Filter -->
+      <div class="filter-toggle-group">
+        <button class="filter-toggle">
+          <span class="veg-indicator" style="margin-right:0"></span>
+          Veg Only
+        </button>
+        <button class="filter-toggle">
+          <span class="nonveg-indicator" style="margin-right:0"></span>
+          Non-Veg
+        </button>
+        <button class="filter-toggle active">
+          All
+        </button>
+      </div>
+
+      <!-- Menu Categories -->
+      <div class="chips-scroll" style="padding:8px 20px;">
+        <span class="chip active" style="font-size:13px;padding:8px 14px;">Popular</span>
+        <span class="chip" style="font-size:13px;padding:8px 14px;">Starters</span>
+        <span class="chip" style="font-size:13px;padding:8px 14px;">Main Course</span>
+        <span class="chip" style="font-size:13px;padding:8px 14px;">Breads</span>
+        <span class="chip" style="font-size:13px;padding:8px 14px;">Desserts</span>
+      </div>
+
+      <!-- Popular Section -->
+      <div class="menu-category-header">
+        Popular <span class="menu-category-count">(5 items)</span>
+      </div>
+
+      <div class="menu-item-list">
+        <!-- Item 1 -->
+        <div class="food-card-horizontal" data-navigate="food-details">
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="nonveg-indicator"></span>Chicken Biryani</div>
+            <p class="food-card-desc">Fragrant basmati rice layered with tender marinated chicken, slow-cooked with aromatic spices</p>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+              <span class="food-card-price">₹299</span>
+              <span style="font-size:12px;color:var(--color-text-tertiary);text-decoration:line-through;">₹399</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:6px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:12px;color:var(--color-text-secondary)">4.6 • 324 ratings</span>
+            </div>
+          </div>
+          <div class="food-card-image" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #F59E0B, #D97706);display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:12px;">🍗</div>
+            <button class="add-btn" style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:80px;">ADD</button>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="food-card-horizontal" data-navigate="food-details">
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Paneer Tikka</div>
+            <p class="food-card-desc">Succulent cubes of cottage cheese marinated in spiced yogurt and grilled in tandoor</p>
+            <span class="food-card-price" style="margin-top:4px;display:block;">₹249</span>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:6px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:12px;color:var(--color-text-secondary)">4.4 • 186 ratings</span>
+            </div>
+          </div>
+          <div class="food-card-image" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #EF4444, #F97316);display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:12px;">🧀</div>
+            <button class="add-btn" style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:80px;">ADD</button>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="food-card-horizontal" data-navigate="food-details">
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="nonveg-indicator"></span>Butter Chicken</div>
+            <p class="food-card-desc">Tender chicken pieces in a rich, creamy tomato-based gravy with butter and spices</p>
+            <span class="food-card-price" style="margin-top:4px;display:block;">₹329</span>
+            <div style="display:flex;align-items:center;gap:4px;margin-top:6px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span style="font-size:12px;color:var(--color-text-secondary)">4.8 • 512 ratings</span>
+            </div>
+          </div>
+          <div class="food-card-image" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #DC2626, #F87171);display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:12px;">🍖</div>
+            <button class="add-btn" style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:80px;">ADD</button>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="food-card-horizontal" data-navigate="food-details">
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Dal Makhani</div>
+            <p class="food-card-desc">Black lentils slow-cooked overnight with butter, cream, and spices</p>
+            <span class="food-card-price" style="margin-top:4px;display:block;">₹199</span>
+          </div>
+          <div class="food-card-image" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #92400E, #D97706);display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:12px;">🥘</div>
+            <button class="add-btn" style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:80px;">ADD</button>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="food-card-horizontal" data-navigate="food-details">
+          <div class="food-card-info">
+            <div class="food-card-name"><span class="veg-indicator"></span>Gulab Jamun</div>
+            <p class="food-card-desc">Soft, melt-in-your-mouth milk dumplings soaked in rose-flavored sugar syrup</p>
+            <span class="food-card-price" style="margin-top:4px;display:block;">₹129</span>
+          </div>
+          <div class="food-card-image" style="position:relative;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #9D174D, #F472B6);display:flex;align-items:center;justify-content:center;font-size:36px;border-radius:12px;">🍬</div>
+            <button class="add-btn" style="position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:80px;">ADD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider-thick"></div>
+
+      <!-- Reviews Preview -->
+      <div class="section-header">
+        <h3 class="section-title">Reviews</h3>
+        <span class="section-link" data-navigate="reviews">Write a Review</span>
+      </div>
+      <div class="reviews-preview">
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar">PM</div>
+            <div style="flex:1">
+              <div class="review-name">Priya M.</div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="review-date" style="margin-left:4px;">2 days ago</span>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">The biryani was absolutely divine! Perfect blend of spices and the meat was so tender. Will order again!</p>
+        </div>
+        <div class="review-item">
+          <div class="review-header">
+            <div class="review-avatar">RK</div>
+            <div style="flex:1">
+              <div class="review-name">Rahul K.</div>
+              <div style="display:flex;align-items:center;gap:4px;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#E5E7EB" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span class="review-date" style="margin-left:4px;">1 week ago</span>
+              </div>
+            </div>
+          </div>
+          <p class="review-text">Good food, decent portions. Delivery was a bit late but the taste made up for it.</p>
+        </div>
+      </div>
+
+      <div style="height:80px"></div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 6: FOOD DETAILS
+       ============================================ -->
+  <section class="screen" id="food-details">
+    <div class="food-detail-image">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg, #F59E0B, #D97706);display:flex;align-items:center;justify-content:center;font-size:100px;">🍗</div>
+      <div class="restaurant-cover-actions">
+        <button class="cover-btn" data-back>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="cover-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="screen-content" style="margin-top:-20px;border-radius:20px 20px 0 0;background:var(--color-surface);position:relative;z-index:2;padding-bottom:100px;">
+      <div class="food-detail-content">
+        <h1 class="food-detail-name">
+          <span class="nonveg-indicator"></span>
+          Chicken Biryani
+        </h1>
+        <p class="food-detail-desc">Fragrant basmati rice layered with tender marinated chicken, slow-cooked with aromatic spices and saffron. Served with raita and salan.</p>
+        <div class="food-detail-price">₹299 <span style="font-size:16px;color:var(--color-text-tertiary);text-decoration:line-through;font-weight:400;">₹399</span></div>
+
+        <!-- Ingredients -->
+        <div class="customization-section">
+          <h3 class="customization-title">Ingredients</h3>
+          <div class="ingredients-list">
+            <span class="ingredient-tag">🌾 Basmati Rice</span>
+            <span class="ingredient-tag">🍗 Chicken</span>
+            <span class="ingredient-tag">🧡 Saffron</span>
+            <span class="ingredient-tag">🌿 Mint</span>
+            <span class="ingredient-tag">🥛 Yogurt</span>
+            <span class="ingredient-tag">🧈 Ghee</span>
+          </div>
+        </div>
+
+        <!-- Customization -->
+        <div class="customization-section">
+          <h3 class="customization-title">
+            Choose Size
+            <span class="customization-required">Required</span>
+          </h3>
+          <div class="customization-option">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="radio-circle" style="border-color:var(--color-primary);">
+                <div style="width:10px;height:10px;background:var(--color-primary);border-radius:50%;"></div>
+              </div>
+              <span class="customization-option-label">Regular</span>
+            </div>
+            <span class="customization-option-price">₹299</span>
+          </div>
+          <div class="customization-option">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="radio-circle"></div>
+              <span class="customization-option-label">Family Pack</span>
+            </div>
+            <span class="customization-option-price">+ ₹150</span>
+          </div>
+        </div>
+
+        <!-- Add-ons -->
+        <div class="customization-section">
+          <h3 class="customization-title">Extra Add-ons</h3>
+          <div class="customization-option">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:20px;height:20px;border:2px solid var(--color-border);border-radius:4px;"></div>
+              <span class="customization-option-label">Extra Raita</span>
+            </div>
+            <span class="customization-option-price">+ ₹40</span>
+          </div>
+          <div class="customization-option">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:20px;height:20px;border:2px solid var(--color-border);border-radius:4px;"></div>
+              <span class="customization-option-label">Extra Salan</span>
+            </div>
+            <span class="customization-option-price">+ ₹30</span>
+          </div>
+          <div class="customization-option">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div style="width:20px;height:20px;border:2px solid var(--color-border);border-radius:4px;"></div>
+              <span class="customization-option-label">Boiled Egg</span>
+            </div>
+            <span class="customization-option-price">+ ₹25</span>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;">
+          <span class="title-md">Quantity</span>
+          <div class="quantity-stepper">
+            <button class="qty-minus">−</button>
+            <span class="qty">1</span>
+            <button class="qty-plus">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Add to Cart -->
+    <div class="sticky-bottom">
+      <button class="btn btn-primary btn-full ripple" data-navigate="cart" style="font-size:16px;">
+        Add to Cart — ₹299
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 7: SEARCH
+       ============================================ -->
+  <section class="screen" id="search">
+    <div class="screen-content has-bottom-nav">
+      <div class="search-header">
+        <div class="search-bar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Search for dishes, restaurants..." autofocus>
+        </div>
+      </div>
+
+      <!-- Live Search Results (hidden by default until user types) -->
+      <div id="search-results" style="display:none;padding:12px 20px;"></div>
+
+      <!-- Search Empty State (hidden by default) -->
+      <div id="search-empty-state" class="empty-state" style="display:none;padding:32px 20px;min-height:300px;">
+        <div style="font-size:64px;margin-bottom:16px;">🔍</div>
+        <h3 class="empty-state-title">No results found</h3>
+        <p class="empty-state-desc">We couldn't find any dishes or restaurants matching your query. Try browsing categories instead!</p>
+        <button class="btn btn-primary btn-sm" data-navigate="home">Browse Categories</button>
+      </div>
+
+      <!-- Default Search Suggestions & Content -->
+      <div id="search-default-content">
+
+      <!-- Recent Searches -->
+      <div class="section-header">
+        <h3 class="section-title" style="font-size:16px;">Recent Searches</h3>
+        <span class="section-link" style="color:var(--color-text-tertiary);">Clear</span>
+      </div>
+      <div class="recent-searches" style="padding-top:0;">
+        <div class="recent-search-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Biryani
+        </div>
+        <div class="recent-search-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Pizza
+        </div>
+        <div class="recent-search-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Butter Chicken
+        </div>
+      </div>
+
+      <!-- Trending -->
+      <div class="section-header">
+        <h3 class="section-title" style="font-size:16px;">Trending Now 🔥</h3>
+      </div>
+      <div class="trending-grid" style="padding-bottom:16px;">
+        <span class="chip">Chicken Biryani</span>
+        <span class="chip">Margherita Pizza</span>
+        <span class="chip">Masala Dosa</span>
+        <span class="chip">Pasta</span>
+        <span class="chip">Momos</span>
+        <span class="chip">Burger</span>
+        <span class="chip">Rolls</span>
+        <span class="chip">Fries</span>
+      </div>
+
+      <!-- Suggested Restaurants -->
+      <div class="section-header">
+        <h3 class="section-title" style="font-size:16px;">Popular Restaurants</h3>
+      </div>
+      <div class="restaurant-scroll" style="padding-bottom:24px;">
+        <div class="restaurant-card" data-navigate="restaurant-details" style="min-width:200px;max-width:200px;">
+          <div class="restaurant-card-image" style="height:110px;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #FF6B35, #F7C59F);display:flex;align-items:center;justify-content:center;font-size:40px;">🍛</div>
+          </div>
+          <div class="restaurant-card-info" style="padding:10px 12px;">
+            <h4 class="restaurant-card-name" style="font-size:14px;">Spice Garden</h4>
+            <div class="restaurant-card-meta" style="font-size:11px;"><span class="rating" style="font-size:11px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.5</span><span class="dot"></span><span>30 min</span></div>
+          </div>
+        </div>
+        <div class="restaurant-card" data-navigate="restaurant-details" style="min-width:200px;max-width:200px;">
+          <div class="restaurant-card-image" style="height:110px;">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #E44D26, #F16529);display:flex;align-items:center;justify-content:center;font-size:40px;">🍗</div>
+          </div>
+          <div class="restaurant-card-info" style="padding:10px 12px;">
+            <h4 class="restaurant-card-name" style="font-size:14px;">Paradise Biryani</h4>
+            <div class="restaurant-card-meta" style="font-size:11px;"><span class="rating" style="font-size:11px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4.7</span><span class="dot"></span><span>25 min</span></div>
+        </div>
+      </div>
+      </div> <!-- end #search-default-content -->
+    </div>
+
+    <!-- Bottom Nav (shared reference) -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-item" data-navigate="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="bottom-nav-item active" data-navigate="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+      <div class="bottom-nav-item" data-navigate="cart" style="position:relative"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="bottom-nav-badge" style="display:flex">2</span><span>Cart</span></div>
+      <div class="bottom-nav-item" data-navigate="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Orders</span></div>
+      <div class="bottom-nav-item" data-navigate="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </nav>
+  </section>
+
+  <!-- ============================================
+       SCREEN 8: CART
+       ============================================ -->
+  <section class="screen" id="cart">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">Your Cart</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-content" style="padding-bottom:120px;">
+      <!-- Restaurant Info -->
+      <div class="cart-restaurant-header">
+        <div style="width:44px;height:44px;background:linear-gradient(135deg, #FF6B35, #F7C59F);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;">🍛</div>
+        <div>
+          <div class="title-md">Spice Garden</div>
+          <div style="font-size:12px;color:var(--color-text-secondary);">Koramangala, Bangalore</div>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name"><span class="nonveg-indicator"></span>Chicken Biryani</div>
+          <div class="cart-item-customization">Regular • Extra Raita</div>
+        </div>
+        <div class="quantity-stepper">
+          <button class="qty-minus">−</button>
+          <span class="qty">1</span>
+          <button class="qty-plus">+</button>
+        </div>
+        <span class="cart-item-price">₹339</span>
+      </div>
+
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <div class="cart-item-name"><span class="veg-indicator"></span>Garlic Naan</div>
+        </div>
+        <div class="quantity-stepper">
+          <button class="qty-minus">−</button>
+          <span class="qty">2</span>
+          <button class="qty-plus">+</button>
+        </div>
+        <span class="cart-item-price">₹138</span>
+      </div>
+
+      <!-- Coupon Section -->
+      <div class="cart-coupon-section">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          <span class="title-sm">Apply Coupon</span>
+        </div>
+        <div class="coupon-field">
+          <input type="text" placeholder="Enter coupon code" value="WELCOME50">
+          <button class="btn btn-primary btn-sm coupon-apply-btn">Apply</button>
+        </div>
+        <div class="coupon-status coupon-success" style="margin-top:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>₹50 off applied! You saved ₹50</span>
+        </div>
+      </div>
+
+      <!-- Bill Summary -->
+      <div class="cart-bill">
+        <h3 class="title-sm" style="margin-bottom:8px;">Bill Details</h3>
+        <div class="bill-row">
+          <span>Item Total</span>
+          <span>₹477</span>
+        </div>
+        <div class="bill-row">
+          <span>Delivery Fee</span>
+          <span>₹30</span>
+        </div>
+        <div class="bill-row">
+          <span>Taxes & Charges</span>
+          <span>₹24</span>
+        </div>
+        <div class="bill-row">
+          <span>Coupon Discount</span>
+          <span class="discount">-₹50</span>
+        </div>
+        <div class="bill-row total">
+          <span>Grand Total</span>
+          <span>₹481</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Checkout Button -->
+    <div class="sticky-bottom">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span class="body-sm text-secondary">2 items</span>
+        <span class="title-md">₹481</span>
+      </div>
+      <button class="btn btn-primary btn-full ripple" data-navigate="checkout">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 9: CHECKOUT
+       ============================================ -->
+  <section class="screen" id="checkout">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">Checkout</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-content" style="padding-bottom:100px;">
+      <!-- Delivery Address -->
+      <div class="checkout-section">
+        <h3 class="checkout-section-title">Delivery Address</h3>
+        <div class="address-card selected" style="margin-bottom:12px;">
+          <div class="address-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div class="title-sm">Home</div>
+            <div style="font-size:13px;color:var(--color-text-secondary);margin-top:2px;">42, Maple Street, Koramangala, Bangalore 560034</div>
+          </div>
+          <div class="radio-circle" style="border-color:var(--color-primary);"><div style="width:10px;height:10px;background:var(--color-primary);border-radius:50%;"></div></div>
+        </div>
+        <div class="address-card">
+          <div class="address-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div style="flex:1;">
+            <div class="title-sm">Office</div>
+            <div style="font-size:13px;color:var(--color-text-secondary);margin-top:2px;">7th Floor, Tower B, Prestige Tech Park, Bangalore 560066</div>
+          </div>
+          <div class="radio-circle"></div>
+        </div>
+        <div class="add-address-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add New Address
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="checkout-section">
+        <h3 class="checkout-section-title">Contact Number</h3>
+        <div class="phone-input-wrapper">
+          <span class="phone-prefix">🇮🇳 +91</span>
+          <input type="tel" class="phone-input" value="98765 43210">
+        </div>
+      </div>
+
+      <!-- Delivery Instructions -->
+      <div class="checkout-section">
+        <h3 class="checkout-section-title">Delivery Instructions</h3>
+        <textarea class="delivery-instructions" placeholder="E.g., Leave at the door, ring the bell twice..."></textarea>
+      </div>
+
+      <!-- Payment Method -->
+      <div class="checkout-section">
+        <h3 class="checkout-section-title">Payment Method</h3>
+        <div class="payment-options">
+          <div class="radio-option selected">
+            <div class="radio-circle" style="border-color:var(--color-primary);"><div style="width:10px;height:10px;background:var(--color-primary);border-radius:50%;"></div></div>
+            <div style="flex:1;">
+              <div class="title-sm">Cash on Delivery</div>
+              <div style="font-size:12px;color:var(--color-text-secondary);">Pay when your order arrives</div>
+            </div>
+            <span style="font-size:20px;">💵</span>
+          </div>
+          <div class="radio-option">
+            <div class="radio-circle"></div>
+            <div style="flex:1;">
+              <div class="title-sm">Online Payment</div>
+              <div style="font-size:12px;color:var(--color-text-secondary);">UPI, Cards, Net Banking</div>
+            </div>
+            <span style="font-size:20px;">💳</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="checkout-section">
+        <div class="bill-row total" style="border-top:none;margin-top:0;padding-top:0;">
+          <span>Total Amount</span>
+          <span>₹481</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Place Order Button -->
+    <div class="sticky-bottom">
+      <button class="btn btn-primary btn-full ripple" data-loading="order-success" style="font-size:16px;">
+        Place Order — ₹481
+      </button>
+    </div>
+
+    <!-- Payment Failure Modal -->
+    <div class="modal-overlay modal-center" id="payment-failure-modal">
+      <div class="modal-content" style="text-align:center;padding:32px 24px;">
+        <div class="payment-failure-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+        </div>
+        <h3 class="heading-3" style="margin-bottom:8px;">Payment Failed</h3>
+        <p style="color:var(--color-text-secondary);margin-bottom:24px;font-size:14px;">Your card was declined. Please try again or choose a different payment method.</p>
+        <button class="btn btn-primary btn-full" style="margin-bottom:12px;" data-close-modal>Retry Payment</button>
+        <button class="btn btn-secondary btn-full" data-close-modal>Switch to Cash on Delivery</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 10: ORDER SUCCESS
+       ============================================ -->
+  <section class="screen success-screen" id="order-success">
+    <div class="success-check scale-in">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h1 class="success-title fade-in-up">Order Placed! 🎉</h1>
+    <p class="success-order-id fade-in-up" style="animation-delay:0.1s">Order #FG-28471</p>
+    <div class="success-estimate fade-in-up" style="animation-delay:0.2s">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Estimated delivery: 30-40 min
+    </div>
+    <div style="flex:1"></div>
+    <button class="btn btn-primary btn-full ripple fade-in-up" style="animation-delay:0.4s" data-navigate="home">Continue Shopping</button>
+    <button class="btn btn-ghost btn-full fade-in-up" style="animation-delay:0.5s;margin-top:8px;" data-navigate="orders">Track Order</button>
+  </section>
+
+  <!-- ============================================
+       SCREEN 11: MY ORDERS
+       ============================================ -->
+  <section class="screen" id="orders">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">My Orders</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item active">Ongoing</div>
+      <div class="tab-item">Past Orders</div>
+    </div>
+
+    <div class="screen-content has-bottom-nav">
+      <div class="orders-list">
+        <!-- Ongoing Order -->
+        <div class="order-card stagger-item">
+          <div class="order-card-header">
+            <div>
+              <div class="order-card-restaurant">Spice Garden</div>
+              <div style="font-size:12px;color:var(--color-text-tertiary);">27 Jul 2026, 12:30 PM</div>
+            </div>
+            <span class="badge badge-preparing">● Preparing</span>
+          </div>
+          <div class="order-card-items">
+            <span class="nonveg-indicator" style="display:inline-flex;vertical-align:middle;"></span> Chicken Biryani × 1, <span class="veg-indicator" style="display:inline-flex;vertical-align:middle;"></span> Garlic Naan × 2
+          </div>
+          <div class="order-card-footer">
+            <span class="order-card-total">₹439</span>
+            <span style="font-size:12px;color:var(--color-text-secondary);">Order #FG-28471</span>
+          </div>
+        </div>
+
+        <!-- Past Order - Delivered -->
+        <div class="order-card stagger-item">
+          <div class="order-card-header">
+            <div>
+              <div class="order-card-restaurant">Paradise Biryani</div>
+              <div style="font-size:12px;color:var(--color-text-tertiary);">25 Jul 2026, 8:15 PM</div>
+            </div>
+            <span class="badge badge-delivered">✓ Delivered</span>
+          </div>
+          <div class="order-card-items">
+            <span class="nonveg-indicator" style="display:inline-flex;vertical-align:middle;"></span> Hyderabadi Dum Biryani × 2, <span class="nonveg-indicator" style="display:inline-flex;vertical-align:middle;"></span> Seekh Kebab × 1
+          </div>
+          <div class="order-card-footer">
+            <span class="order-card-total">₹1,026</span>
+            <button class="btn btn-sm btn-secondary" style="padding:6px 16px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Reorder
+            </button>
+          </div>
+        </div>
+
+        <!-- Past Order - Cancelled -->
+        <div class="order-card stagger-item">
+          <div class="order-card-header">
+            <div>
+              <div class="order-card-restaurant">Green Bowl</div>
+              <div style="font-size:12px;color:var(--color-text-tertiary);">18 Jul 2026, 12:00 PM</div>
+            </div>
+            <span class="badge badge-cancelled">✕ Cancelled</span>
+          </div>
+          <div class="order-card-items">
+            <span class="veg-indicator" style="display:inline-flex;vertical-align:middle;"></span> Buddha Bowl × 1
+          </div>
+          <div class="order-card-footer">
+            <span class="order-card-total">₹334</span>
+            <button class="btn btn-sm btn-secondary" style="padding:6px 16px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+              Reorder
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-item" data-navigate="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="bottom-nav-item" data-navigate="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+      <div class="bottom-nav-item" data-navigate="cart" style="position:relative"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="bottom-nav-badge" style="display:flex">2</span><span>Cart</span></div>
+      <div class="bottom-nav-item active" data-navigate="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Orders</span></div>
+      <div class="bottom-nav-item" data-navigate="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </nav>
+  </section>
+
+  <!-- ============================================
+       SCREEN 12: WISHLIST
+       ============================================ -->
+  <section class="screen" id="wishlist">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">My Wishlist</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-item active">Restaurants</div>
+      <div class="tab-item">Dishes</div>
+    </div>
+
+    <div class="screen-content">
+      <div class="wishlist-grid">
+        <div class="wishlist-card" data-navigate="restaurant-details">
+          <div class="wishlist-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #E44D26, #F16529);display:flex;align-items:center;justify-content:center;font-size:36px;">🍗</div>
+            <div class="wishlist-remove">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="wishlist-card-info">
+            <div class="wishlist-card-name">Paradise Biryani</div>
+            <div class="wishlist-card-meta">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.7 • 25 min
+            </div>
+          </div>
+        </div>
+
+        <div class="wishlist-card" data-navigate="restaurant-details">
+          <div class="wishlist-card-image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg, #D4A574, #8B6914);display:flex;align-items:center;justify-content:center;font-size:36px;">☕</div>
+            <div class="wishlist-remove">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#FF5A3C" stroke="#FF5A3C" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+          <div class="wishlist-card-info">
+            <div class="wishlist-card-name">Chai & Toast</div>
+            <div class="wishlist-card-meta">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              4.4 • 15 min
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 13: PROFILE
+       ============================================ -->
+  <section class="screen" id="profile">
+    <div class="screen-content has-bottom-nav">
+      <div class="profile-header">
+        <div class="profile-avatar">S</div>
+        <div>
+          <div class="profile-name">Sanjay</div>
+          <div class="profile-phone">+91 98765 43210</div>
+        </div>
+        <button class="profile-edit">Edit</button>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-section-label">General</div>
+        <div class="profile-menu-item" data-navigate="wishlist">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <span class="profile-menu-text">My Wishlist</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span class="profile-menu-text">Saved Addresses</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <span class="profile-menu-text">Payment Methods</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+        <div class="profile-menu-item" data-navigate="notifications">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </div>
+          <span class="profile-menu-text">Notifications</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+      </div>
+
+      <!-- Notification Preferences -->
+      <div class="profile-section">
+        <div class="profile-section-label">Notification Preferences</div>
+        <div class="profile-toggle-row">
+          <span class="profile-toggle-label">Order Updates</span>
+          <div class="toggle active"></div>
+        </div>
+        <div class="profile-toggle-row">
+          <span class="profile-toggle-label">Promotions</span>
+          <div class="toggle active"></div>
+        </div>
+        <div class="profile-toggle-row">
+          <span class="profile-toggle-label">Offers</span>
+          <div class="toggle"></div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-section-label">Support</div>
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <span class="profile-menu-text">Help & Support</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+        <div class="profile-menu-item">
+          <div class="profile-menu-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <span class="profile-menu-text">Privacy Policy</span>
+          <span class="profile-menu-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></span>
+        </div>
+      </div>
+
+      <button class="logout-btn" data-navigate="login">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+
+      <div style="text-align:center;padding:12px;font-size:12px;color:var(--color-text-tertiary);">
+        FoodieGo v1.0.0
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-item" data-navigate="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></div>
+      <div class="bottom-nav-item" data-navigate="search"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Search</span></div>
+      <div class="bottom-nav-item" data-navigate="cart" style="position:relative"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="bottom-nav-badge" style="display:flex">2</span><span>Cart</span></div>
+      <div class="bottom-nav-item" data-navigate="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Orders</span></div>
+      <div class="bottom-nav-item active" data-navigate="profile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Profile</span></div>
+    </nav>
+  </section>
+
+  <!-- ============================================
+       SCREEN 14: NOTIFICATIONS
+       ============================================ -->
+  <section class="screen" id="notifications">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">Notifications</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-content">
+      <div class="notification-date-header">Today</div>
+
+      <div class="notification-card unread">
+        <div class="notification-icon" style="background:#FFF3E0;">📦</div>
+        <div class="notification-content">
+          <div class="notification-title">Order Preparing</div>
+          <div class="notification-text">Your order #FG-28471 from Spice Garden is being prepared</div>
+          <div class="notification-time">5 min ago</div>
+        </div>
+      </div>
+
+      <div class="notification-card unread">
+        <div class="notification-icon" style="background:#FFF0F0;">🎉</div>
+        <div class="notification-content">
+          <div class="notification-title">50% OFF Weekend Special!</div>
+          <div class="notification-text">Use code WEEKEND50 on orders above ₹300</div>
+          <div class="notification-time">1 hour ago</div>
+        </div>
+      </div>
+
+      <div class="notification-date-header">This Week</div>
+
+      <div class="notification-card">
+        <div class="notification-icon" style="background:#E8F5E9;">✅</div>
+        <div class="notification-content">
+          <div class="notification-title">Order Delivered</div>
+          <div class="notification-text">Your order #FG-28392 from Paradise Biryani has been delivered</div>
+          <div class="notification-time">2 days ago</div>
+        </div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon" style="background:#E3F2FD;">🔥</div>
+        <div class="notification-content">
+          <div class="notification-title">New Restaurant Alert</div>
+          <div class="notification-text">Green Bowl just launched near you! Get 20% off your first order</div>
+          <div class="notification-time">3 days ago</div>
+        </div>
+      </div>
+
+      <div class="notification-card">
+        <div class="notification-icon" style="background:#FFF8E1;">💰</div>
+        <div class="notification-content">
+          <div class="notification-title">Cashback Earned!</div>
+          <div class="notification-text">You earned ₹50 cashback on your last order</div>
+          <div class="notification-time">5 days ago</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================
+       SCREEN 15: REVIEWS
+       ============================================ -->
+  <section class="screen" id="reviews">
+    <div class="top-bar">
+      <button class="top-bar-back" data-back><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <span class="top-bar-title">Write a Review</span>
+      <div style="width:40px"></div>
+    </div>
+
+    <div class="screen-content" style="padding-bottom:100px;">
+      <div class="review-form">
+        <!-- Restaurant Info -->
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+          <div style="width:48px;height:48px;background:linear-gradient(135deg, #FF6B35, #F7C59F);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;">🍛</div>
+          <div>
+            <div class="title-md">Spice Garden</div>
+            <div style="font-size:12px;color:var(--color-text-secondary);">Order #FG-28471</div>
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <div class="review-rating-section">
+          <div class="review-prompt">How was your experience?</div>
+          <div class="review-stars">
+            <svg class="review-star active" width="44" height="44" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="review-star active" width="44" height="44" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="review-star active" width="44" height="44" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="review-star active" width="44" height="44" viewBox="0 0 24 24" fill="#FFC107" stroke="#FFC107" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg class="review-star" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-border)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="review-label">Great</div>
+        </div>
+
+        <!-- Review Text -->
+        <div class="input-group" style="margin-bottom:20px;">
+          <label class="input-label">Your Review</label>
+          <textarea class="review-textarea" placeholder="Tell us about your experience...">The biryani was excellent! Perfect amount of spice and very flavorful. Delivery was prompt too.</textarea>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="photo-upload-section">
+          <div class="photo-upload-label">Add Photos (Optional)</div>
+          <div class="photo-upload-grid">
+            <div class="photo-upload">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="photo-upload">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="sticky-bottom">
+      <button class="btn btn-primary btn-full ripple" data-toast="Thanks for your review! 🎉">Submit Review</button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       LOGIN MODAL (for guest checkout prompt)
+       ============================================ -->
+  <div class="modal-overlay" id="login-modal">
+    <div class="modal-content">
+      <div class="modal-handle"></div>
+      <div class="login-modal-content">
+        <div class="login-modal-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="login-modal-title">Login to Continue</h3>
+        <p class="login-modal-desc">Please login to place your order and track delivery updates.</p>
+        <button class="btn btn-primary btn-full" style="margin-bottom:12px;" data-navigate="login" data-close-modal>Login / Sign Up</button>
+        <button class="btn btn-ghost btn-full" data-close-modal>Maybe Later</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end mobile-frame -->
+</div><!-- end wrapper -->
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
