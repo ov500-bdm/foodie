@@ -1,6 +1,6 @@
 import React from 'react';
-import { StatusBar, StyleSheet } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { View, StatusBar, StyleSheet } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AuthProvider } from './src/features/auth';
 import { CartProvider } from './src/features/cart';
 import { RootNavigator } from './src/app/navigation/RootNavigator';
@@ -12,9 +12,9 @@ export function App(): React.JSX.Element {
       <AuthProvider>
         <CartProvider>
           <StatusBar barStyle="dark-content" backgroundColor={colors.bg} />
-          <SafeAreaView style={styles.container}>
+          <View style={styles.container}>
             <RootNavigator />
-          </SafeAreaView>
+          </View>
         </CartProvider>
       </AuthProvider>
     </SafeAreaProvider>
